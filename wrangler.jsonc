@@ -1,0 +1,47 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tmpmail",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/mcp"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tmpmail",
+      "database_id": "00000000-0000-0000-0000-000000000000", // from `wrangler d1 create tmpmail`
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "RAW", "bucket_name": "tmpmail-raw" }],
+  // Approximate per-client limit on every API, socket and MCP request. The
+  // exact limits for deletes, waits and inbound mail are in worker/limits.ts.
+  "ratelimits": [
+    { "name": "API_LIMIT", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }
+  ],
+  // One Durable Object per inbox pushes new mail to open tabs over WebSockets.
+  "durable_objects": {
+    "bindings": [
+      { "name": "HUB", "class_name": "InboxHub" },
+      { "name": "LIMITER", "class_name": "RateLimiter" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["InboxHub"] },
+    { "tag": "v2", "new_sqlite_classes": ["RateLimiter"] }
+  ],
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "vars": {
+    // Domains to receive mail for, comma-separated. The site picks the one
+    // matching the hostname it's opened on; the first is the default.
+    "DOMAINS": "tmpmail.lol",
+    "TTL_HOURS": "1",
+    "MAX_EMAIL_MB": "15"
+  },
+  "routes": [{ "pattern": "tmpmail.lol", "custom_domain": true }],
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}

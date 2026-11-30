@@ -1,0 +1,18 @@
+# dependencies and build output
+node_modules
+dist
+*.tsbuildinfo
+
+# Cloudflare local state and secrets
+.wrangler
+.dev.vars
+.dev.vars.*
+# your private deploy config (see docs/self-hosting.md)
+wrangler.local*.jsonc
+
+# editor, OS and tool files
+.DS_Store
+.claude/
+.vscode/
+*.local
+*.log
