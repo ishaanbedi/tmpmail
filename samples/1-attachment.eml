@@ -1,0 +1,25 @@
+From: Maya Chen <maya@friends.example>
+To: {{TO}}
+Subject: Trip photos and the itinerary
+Message-ID: <{{ID}}-att@friends.example>
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MIX"
+
+--MIX
+Content-Type: text/plain; charset=utf-8
+
+Hey! Here's the itinerary for Saturday. We're meeting at 9 by the station, I booked a table for 4 at the place near the lake.
+
+Map: https://maps.example/place/lake-cafe
+
+See you!
+Maya
+--MIX
+Content-Type: text/plain; name="itinerary.txt"
+Content-Disposition: attachment; filename="itinerary.txt"
+
+09:00 Station
+12:30 Lake cafe
+16:00 Back
+--MIX--

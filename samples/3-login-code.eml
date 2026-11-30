@@ -1,0 +1,35 @@
+From: Acme Cloud <no-reply@acme.example>
+To: {{TO}}
+Subject: Your Acme Cloud sign-in code
+Message-ID: <{{ID}}-code@acme.example>
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="ALT"
+
+--ALT
+Content-Type: text/plain; charset=utf-8
+
+Sign in to Acme Cloud
+
+Use this link to sign in: https://acme.example/auth/verify?token=9f2c7a1e8b34962d0a5c&type=magiclink
+
+Or enter this code:
+
+318642
+
+The code expires in 10 minutes. If you didn't try to sign in, ignore this email.
+--ALT
+Content-Type: text/html; charset=utf-8
+
+<div style="background:#f6f6f6;padding:32px 0;font-family:Helvetica,Arial,sans-serif">
+  <div style="max-width:440px;margin:0 auto;background:#fff;border-radius:12px;padding:32px;text-align:center">
+    <img src="https://acme.example/logo.png" width="40" height="40" alt="Acme">
+    <h1 style="font-size:22px;margin:16px 0 8px">Sign in to Acme Cloud</h1>
+    <p style="color:#555;font-size:15px">Click the button to sign in. The link works once and expires in 10 minutes.</p>
+    <p style="margin:24px 0"><a href="https://acme.example/auth/verify?token=9f2c7a1e8b34962d0a5c&amp;type=magiclink" style="background:#111;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">Sign in</a></p>
+    <p style="color:#888;font-size:13px">or enter this code</p>
+    <code style="display:inline-block;font-size:24px;letter-spacing:0.3em;font-weight:bold;background:#f1f1f1;padding:10px 18px;border-radius:8px">318642</code>
+    <p style="color:#999;font-size:12px;margin-top:24px">If you didn't try to sign in, ignore this email.</p>
+  </div>
+</div>
+--ALT--

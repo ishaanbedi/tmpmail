@@ -1,0 +1,14 @@
+From: Paperboard <hello@paperboard.example>
+To: {{TO}}
+Subject: Confirm your email for Paperboard
+Message-ID: <{{ID}}-verify@paperboard.example>
+Date: {{DATE}}
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<div style="font-family:Georgia,serif;max-width:480px;margin:0 auto;padding:24px;color:#222">
+  <h2 style="font-weight:normal">Welcome to Paperboard</h2>
+  <p>You're one step away. Confirm your email so we know it's really you.</p>
+  <p><a href="https://paperboard.example/confirm?t=a81bc0" style="color:#0b57d0">Confirm email address</a></p>
+  <p style="color:#777;font-size:13px">Paperboard, 2261 Market Street #5039, San Francisco, CA 94114</p>
+</div>
