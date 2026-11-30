@@ -1,0 +1,14 @@
+# Security headers for the web app (Cloudflare Workers static assets).
+#
+# The email viewer is an <iframe srcdoc>, which inherits this policy, so
+# img/style/font/media allow remote https: for when a reader clicks
+# "Show images". The viewer adds its own stricter policy on top, which
+# blocks all of those until then. Scripts are only ever loaded from 'self'.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https: http:; img-src 'self' data: blob: https: http:; font-src 'self' data: https: http:; media-src 'self' data: https: http:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
