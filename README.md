@@ -1,34 +1,62 @@
 # tmpmail
 
-Disposable email on your own domain. Any address works instantly, mail deletes itself after 1 hour, and it all runs on one Cloudflare Worker.
+Disposable inboxes your AI agents can use. Connect tmpmail over MCP and an agent can make an email address, sign up for something, wait for the verification email and use the code, with nobody copying and pasting. People get the same inboxes on the web at [tmpmail.lol](https://tmpmail.lol).
 
-**Try it:** [tmpmail.lol](https://tmpmail.lol)
+Mail deletes itself after 1 hour, and the whole thing runs on one Cloudflare Worker.
 
-![tmpmail inbox](docs/screenshots/inbox-dark.png)
+## Connect your agent
 
-- Codes and verify links show up as one-click buttons.
-- New mail appears instantly, no refresh.
-- Trackers and remote images are blocked until you allow them.
-- AI agents can use it too, over MCP.
+The server lives at `https://tmpmail.lol/mcp`. It uses Streamable HTTP and needs no sign-up or key.
 
-> [!WARNING]
-> **tmpmail is a testing tool, not a personal inbox.** Every inbox is public, and all mail is deleted after 1 hour with no way to get it back. Don't use it for personal email or for sign-ups that matter (banking, work, anything you'll need to log in to again). You use tmpmail entirely at your own risk; see [SECURITY.md](SECURITY.md).
-
-## Use it from AI agents
-
-Add the MCP server (no key needed):
+**Claude Code**
 
 ```bash
 claude mcp add --transport http tmpmail https://tmpmail.lol/mcp
 ```
 
-Other clients take the same URL: `{ "type": "http", "url": "https://tmpmail.lol/mcp" }`.
+**Cursor** (`~/.cursor/mcp.json`)
 
-Ask your agent to sign up somewhere with a tmpmail address. It uses `create_inbox` to get an address, `wait_for_email` to get the code or link, and `delete_inbox` to clean up afterwards.
+```json
+{ "mcpServers": { "tmpmail": { "url": "https://tmpmail.lol/mcp" } } }
+```
+
+**VS Code** (`.vscode/mcp.json`)
+
+```json
+{ "servers": { "tmpmail": { "type": "http", "url": "https://tmpmail.lol/mcp" } } }
+```
+
+**Claude apps:** go to Settings → Connectors → Add custom connector, and paste the URL.
+
+Then ask something like:
+
+> Make a tmpmail inbox, sign up for a test account at my staging site with it, then wait for the verification email and enter the code.
+
+| Tool | What it does |
+| --- | --- |
+| `create_inbox` | Gets a fresh, hard-to-guess address |
+| `wait_for_email` | Waits up to 2 minutes for new mail and returns it with the code and links |
+| `read_email` | Reads one message as plain text, with code, links and attachment names |
+| `list_emails` | Lists an inbox, newest first |
+| `delete_email`, `delete_inbox` | Cleans up when the agent is done |
+
+Setup for every client is also on the site: [tmpmail.lol/#mcp](https://tmpmail.lol/#mcp).
+
+> [!WARNING]
+> **tmpmail is a testing tool, not a personal inbox.** Every inbox is public, including ones your agent creates, and all mail is deleted after 1 hour with no way to get it back. Use it for test accounts only. You use tmpmail entirely at your own risk; see [SECURITY.md](SECURITY.md).
+
+## On the web
+
+![tmpmail inbox](docs/screenshots/inbox-dark.png)
+
+- Any address works instantly. Use a random one or pick your own.
+- Codes and verify links show up as one-click buttons.
+- New mail appears the moment it arrives, no refresh.
+- Trackers and remote images stay blocked until you allow them.
 
 ## Host your own
 
-You need a free Cloudflare account and a spare domain on Cloudflare. Follow [docs/self-hosting.md](docs/self-hosting.md); it takes about 10 minutes.
+You need a free Cloudflare account and a spare domain on Cloudflare. Follow [docs/self-hosting.md](docs/self-hosting.md); it takes about 10 minutes. Your copy serves the same MCP server at `https://<your-site>/mcp`.
 
 ## Develop
 

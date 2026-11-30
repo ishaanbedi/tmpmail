@@ -71,6 +71,7 @@ export function InfoDialog({ open, domain, ttlHours, onClose }: Props) {
                 Mail sent to <span className="font-mono">anything@{domain}</span> lands in that inbox. Use the random one or choose your own.
               </Fact>
               <Fact term="Codes are ready to copy">Verification codes and sign-in links are pulled out of each email so you can use them in one click.</Fact>
+              <Fact term="Works with AI agents">Connect any MCP client and agents can create inboxes and read codes themselves. See Use with AI agents at the top.</Fact>
               <Fact term="Trackers stay off">Remote images, often used to see when you open an email, stay hidden until you show them. Scripts never run.</Fact>
               <Fact term="Risky files are refused">Emails with executable attachments are rejected. Still, only open attachments you expected.</Fact>
             </dl>

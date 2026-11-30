@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Info, RefreshCw, Trash2 } from "lucide-react";
+import { Bot, Info, RefreshCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,6 +27,7 @@ import {
 import { cn } from "@/lib/utils";
 import { CopyButton, IconButton } from "./components/actions";
 import { AddressPanel, type LiveState } from "./components/AddressPanel";
+import { AgentDialog } from "./components/AgentDialog";
 import { InfoDialog, hasSeenIntro, markIntroSeen } from "./components/InfoDialog";
 import { MessageList } from "./components/MessageList";
 import { Reader } from "./components/Reader";
@@ -99,7 +100,9 @@ function Mailbox() {
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [live, setLive] = useState<LiveState>("connecting");
-  const [infoOpen, setInfoOpen] = useState(() => !hasSeenIntro());
+  // tmpmail.lol/#mcp opens the agent setup straight away (handy for links from the README).
+  const [agentOpen, setAgentOpen] = useState(() => window.location.hash === "#mcp");
+  const [infoOpen, setInfoOpen] = useState(() => window.location.hash !== "#mcp" && !hasSeenIntro());
   const [confirmClear, setConfirmClear] = useState(false);
   const knownIds = useRef<Set<string> | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -394,9 +397,18 @@ function Mailbox() {
           tmpmail
         </a>
         <nav aria-label="Site" className="-mr-2 flex items-center gap-1">
-          <Button variant="ghost" size="sm" onClick={() => setInfoOpen(true)} title="About and safety (?)">
+          <Button variant="outline" size="sm" className="mr-1" onClick={() => setAgentOpen(true)}>
+            <Bot aria-hidden />
+            <span className="sm:hidden">AI agents</span>
+            {/* Baseline-aligned so the small caps label sits on the same line as the text, not centered on its own box. */}
+            <span className="hidden items-baseline gap-1.5 sm:flex">
+              Use with AI agents
+              <span className="hidden font-mono text-[11px] text-muted-foreground md:inline">MCP</span>
+            </span>
+          </Button>
+          <Button variant="ghost" size="sm" onClick={() => setInfoOpen(true)} title="About and safety (?)" aria-label="About and safety">
             <Info aria-hidden />
-            About
+            <span className="hidden sm:inline">About</span>
           </Button>
           <Button variant="ghost" size="sm" asChild>
             <a href={REPO_URL} target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub">
@@ -464,11 +476,13 @@ function Mailbox() {
             <Reader email={detail} loading={loadingDetail} now={now} onBack={() => setSelectedId(null)} onDelete={deleteEmail} />
           ) : (
             <div className="flex h-full items-center justify-center p-8">
-              {empty ? <WaitingForMail address={address} /> : <SelectHint />}
+              {empty ? <WaitingForMail address={address} onAgents={() => setAgentOpen(true)} /> : <SelectHint />}
             </div>
           )}
         </section>
       </main>
+
+      <AgentDialog open={agentOpen} onOpenChange={setAgentOpen} domain={domain} ttlHours={ttlHours} />
 
       <InfoDialog
         open={infoOpen}
@@ -502,7 +516,7 @@ function Mailbox() {
   );
 }
 
-function WaitingForMail({ address, compact = false }: { address: string; compact?: boolean }) {
+function WaitingForMail({ address, compact = false, onAgents }: { address: string; compact?: boolean; onAgents?: () => void }) {
   if (compact) {
     return (
       <div className="px-4 py-8 md:px-6">
@@ -523,6 +537,14 @@ function WaitingForMail({ address, compact = false }: { address: string; compact
       <CopyButton value={address} message="Address copied" variant="outline" className="mt-5">
         Copy address
       </CopyButton>
+      {onAgents && (
+        <p className="mt-6 text-[13px] text-muted-foreground">
+          Building something?{" "}
+          <button className="font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground" onClick={onAgents}>
+            Let your AI agent use tmpmail over MCP
+          </button>
+        </p>
+      )}
       <KbdGroup className="mt-8 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
         <Kbd>C</Kbd>
         <span className="mr-3 font-sans">copy</span>
