@@ -4,9 +4,25 @@ Disposable inboxes your AI agents can use. Connect tmpmail over MCP and an agent
 
 Mail deletes itself after 1 hour, and the whole thing runs on one Cloudflare Worker.
 
+![Connecting an AI agent to tmpmail over MCP](docs/screenshots/mcp-dark.png)
+
 ## Connect your agent
 
 The server lives at `https://tmpmail.lol/mcp`. It uses Streamable HTTP and needs no sign-up or key.
+
+**Fastest: let your agent install it.** Paste this into Claude Code, Cursor or any agent that can edit its own settings:
+
+```text
+Install the tmpmail MCP server for me. It's a remote MCP server at https://tmpmail.lol/mcp using the Streamable HTTP transport, with no authentication. Name it "tmpmail".
+
+If you're Claude Code, run: claude mcp add --transport http tmpmail https://tmpmail.lol/mcp
+
+Otherwise, add it to this app's MCP configuration (for example ~/.cursor/mcp.json for Cursor or .vscode/mcp.json for VS Code).
+
+Then confirm it works by listing its tools (you should see create_inbox and wait_for_email), and tell me if I need to restart anything.
+```
+
+Or set it up yourself:
 
 **Claude Code**
 

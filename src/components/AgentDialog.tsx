@@ -18,9 +18,20 @@ const TOOLS: [string, string][] = [
   ["delete_inbox", "Cleans up when the agent is done"],
 ];
 
+/** A prompt any agent can follow to add the server to its own MCP config. */
+export function installPrompt(url: string) {
+  return [
+    `Install the tmpmail MCP server for me. It's a remote MCP server at ${url} using the Streamable HTTP transport, with no authentication. Name it "tmpmail".`,
+    `If you're Claude Code, run: claude mcp add --transport http tmpmail ${url}`,
+    `Otherwise, add it to this app's MCP configuration (for example ~/.cursor/mcp.json for Cursor or .vscode/mcp.json for VS Code).`,
+    `Then confirm it works by listing its tools (you should see create_inbox and wait_for_email), and tell me if I need to restart anything.`,
+  ].join("\n\n");
+}
+
 /** How to connect an MCP client, with copy-ready setup for the common ones. */
 export function AgentDialog({ open, onOpenChange, domain, ttlHours }: Props) {
   const url = `${window.location.origin}/mcp`;
+  const prompt = installPrompt(url);
   const clients = [
     {
       id: "claude-code",
@@ -60,6 +71,19 @@ export function AgentDialog({ open, onOpenChange, domain, ttlHours }: Props) {
         </DialogHeader>
 
         <div className="min-h-0 space-y-6 overflow-y-auto px-6 pb-6">
+          <section aria-labelledby="mcp-prompt">
+            <div className="flex items-center justify-between gap-3">
+              <h3 id="mcp-prompt" className="text-sm font-semibold">
+                Fastest: let your agent install it
+              </h3>
+              <CopyButton value={prompt} message="Prompt copied. Paste it to your agent." size="sm" className="shrink-0">
+                Copy prompt
+              </CopyButton>
+            </div>
+            <p className="mt-1 text-[13px] text-muted-foreground">Paste this into Claude Code, Cursor or any agent that can edit its own settings.</p>
+            <p className="mt-2 max-h-40 overflow-y-auto rounded-lg bg-muted px-4 py-3 text-[13px] leading-relaxed whitespace-pre-wrap">{prompt}</p>
+          </section>
+
           <section aria-labelledby="mcp-url">
             <h3 id="mcp-url" className="text-sm font-semibold">
               Server URL
@@ -75,7 +99,7 @@ export function AgentDialog({ open, onOpenChange, domain, ttlHours }: Props) {
 
           <section aria-labelledby="mcp-setup">
             <h3 id="mcp-setup" className="text-sm font-semibold">
-              Connect
+              Or set it up yourself
             </h3>
             <Tabs defaultValue="claude-code" className="mt-2 gap-3">
               <TabsList className="w-full sm:w-fit">
