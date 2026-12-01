@@ -4,8 +4,6 @@ Disposable inboxes your AI agents can use. Connect tmpmail over MCP and an agent
 
 Mail deletes itself after 1 hour, and the whole thing runs on one Cloudflare Worker.
 
-![Connecting an AI agent to tmpmail over MCP](docs/screenshots/mcp-dark.png)
-
 ## Connect your agent
 
 The server lives at `https://tmpmail.lol/mcp`. It uses Streamable HTTP and needs no sign-up or key.
